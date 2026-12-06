@@ -1,0 +1,10 @@
+{
+  "name": "ArtHand",
+  "description": "Une marketplace inclusive pour les œuvres d'art créées par des artistes en situation de handicap, avec une interface adaptative.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

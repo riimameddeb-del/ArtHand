@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Inter:wght@300;400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-kofi-blue: #29abe0;
+  --color-berry-pink: #ff5e5b;
+  --color-sunny-yellow: #f9c80e;
+  --color-mint-bg: #f4f7f6;
+  
+  --font-serif: "Fredoka", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --radius-bubble: 40px;
+}
+
+/* Accessibility Scaling */
+[data-large-text="true"] {
+  font-size: 1.25rem !important;
+}
+
+[data-large-text="true"] .text-xs { font-size: 0.875rem !important; }
+[data-large-text="true"] .text-sm { font-size: 1.125rem !important; }
+[data-large-text="true"] .text-lg { font-size: 1.5rem !important; }
+[data-large-text="true"] .text-2xl { font-size: 2rem !important; }
+[data-large-text="true"] .text-4xl { font-size: 3rem !important; }
+[data-large-text="true"] .text-6xl { font-size: 4.5rem !important; }
+
+@keyframes vibrate {
+  0% { transform: translate(0); }
+  20% { transform: translate(-4px, 4px); }
+  40% { transform: translate(-4px, -4px); }
+  60% { transform: translate(4px, 4px); }
+  80% { transform: translate(4px, -4px); }
+  100% { transform: translate(0); }
+}
+
+.animate-vibrate {
+  animation: vibrate 0.2s linear infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-mint-bg text-[#1a1a1a] font-sans;
+  }
+}
+
+@utility card-shadow {
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.08);
+}
+
+@utility bubble-card {
+  @apply bg-white rounded-bubble card-shadow border-4 border-white/50;
+}
+
+.dark .bubble-card {
+  @apply bg-stone-900 border-stone-800 shadow-none;
+}
+
+.dark .bg-white {
+  @apply bg-stone-900;
+}
+
+.dark .bg-mint-bg\/50 {
+  @apply bg-stone-800/50;
+}
+
+.dark .text-stone-900 {
+  @apply text-stone-100;
+}
+
+.dark .text-stone-600 {
+  @apply text-stone-400;
+}
+
+.dark .border-white {
+  @apply border-stone-800;
+}
+
+.dark .bg-white\/80 {
+  @apply bg-stone-950/80;
+}
+
+.dark .border-b-4 {
+  @apply border-stone-900;
+}
+
+@utility serif {
+  @apply font-serif font-bold;
+}
+
+@utility accessible-button {
+  @apply transition-all duration-300 ease-out rounded-full font-bold uppercase tracking-widest active:scale-95 hover:shadow-lg;
+}
