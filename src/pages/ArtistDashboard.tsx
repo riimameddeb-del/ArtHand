@@ -298,7 +298,7 @@ export const ArtistDashboard: React.FC = () => {
                   ${settings.simplifiedUI ? 'min-h-[120px] justify-center text-[10px] gap-1' : ''}
                   ${activeTab === tab.id
                     ? (settings.highContrast ? 'bg-white text-black' : 'bg-berry-pink text-white border-berry-pink shadow-berry-pink/30 scale-105')
-                    : (settings.highContrast ? 'border-white/20' : 'bg-white text-stone-400 border-white hover:border-berry-pink/20 hover:scale-105')
+                    : (settings.highContrast ? 'border-white/20' : 'bg-white text-stone-500 border-white hover:border-berry-pink/20 hover:scale-105')
                 }`}
               >
                 {(settings.simplifiedUI || settings.extraLargeButtons) && <tab.icon size={settings.extraLargeButtons ? 36 : 28} className={settings.simplifiedUI ? 'mb-1' : ''} />}
@@ -325,11 +325,11 @@ export const ArtistDashboard: React.FC = () => {
                     <div className={`p-5 rounded-3xl ${stat.label.includes('Ventes') ? 'bg-berry-pink shadow-berry-pink/40' : 'bg-kofi-blue shadow-kofi-blue/40'} text-white shadow-xl`}>
                       <stat.icon size={28} />
                     </div>
-                    <span className="bg-green-100 text-green-600 px-3 py-1 rounded-full font-black flex items-center gap-1 text-[10px] uppercase tracking-widest">
+                    <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full font-black flex items-center gap-1 text-[10px] uppercase tracking-widest">
                       {stat.trend} <ArrowUpRight size={14} />
                     </span>
                   </div>
-                  <h3 className="text-stone-400 text-[11px] font-black uppercase tracking-[0.2em] mb-3">{stat.label}</h3>
+                  <h3 className="text-stone-500 text-[11px] font-black uppercase tracking-[0.2em] mb-3">{stat.label}</h3>
                   <div className="text-5xl font-black serif text-kofi-blue">{stat.value}</div>
                 </motion.div>
               ))}
@@ -385,7 +385,7 @@ export const ArtistDashboard: React.FC = () => {
               <tbody className="divide-y divide-stone-100">
                 {orders.map((order) => (
                   <tr key={order._id} className="group hover:bg-mint-bg/50 transition-colors duration-300">
-                    <td className="p-8 font-mono text-xs font-bold text-stone-400">{order._id.substring(0, 8)}...</td>
+                    <td className="p-8 font-mono text-xs font-bold text-stone-500">{order._id.substring(0, 8)}...</td>
                     <td className="p-8 font-black serif text-stone-800">{order.items?.[0]?.title || 'Multiple'}</td>
                     <td className="p-8 text-sm font-bold text-stone-600">{order.buyerEmail}</td>
                     <td className="p-8 font-black serif text-berry-pink">{order.total}€</td>
@@ -453,7 +453,7 @@ export const ArtistDashboard: React.FC = () => {
                   </div>
                   <div>
                     <div className="text-base font-black text-stone-800">{review.user}</div>
-                    <div className="text-xs font-black uppercase tracking-widest text-stone-400">Acheteur Fan</div>
+                    <div className="text-xs font-black uppercase tracking-widest text-stone-500">Acheteur Fan</div>
                   </div>
                 </div>
               </div>
@@ -478,7 +478,7 @@ export const ArtistDashboard: React.FC = () => {
               </div>
             ) : myArtworks.length === 0 ? (
               <div className="bubble-card p-20 text-center">
-                <p className="text-stone-400 font-black uppercase tracking-widest mb-8">Vous n'avez pas encore publié d'œuvres.</p>
+                <p className="text-stone-500 font-black uppercase tracking-widest mb-8">Vous n'avez pas encore publié d'œuvres.</p>
                 <button onClick={() => setActiveTab('publish')} className="text-kofi-blue font-black uppercase underline">Commencer maintenant</button>
               </div>
             ) : (
@@ -497,7 +497,7 @@ export const ArtistDashboard: React.FC = () => {
                     </div>
                       <div className="p-8 flex-1 flex flex-col">
                       <h3 className="text-2xl font-black serif text-kofi-blue mb-2">{art.title}</h3>
-                      <p className="text-stone-400 text-xs font-bold uppercase tracking-widest mb-4">{art.room === 'painting' ? 'Peinture' : art.room === 'sculpture' ? 'Sculpture' : 'Salle Commune'}</p>
+                      <p className="text-stone-500 text-xs font-bold uppercase tracking-widest mb-4">{art.room === 'painting' ? 'Peinture' : art.room === 'sculpture' ? 'Sculpture' : 'Salle Commune'}</p>
                       <p className="text-stone-600 text-sm line-clamp-2 mb-6 flex-1 italic">{art.description}</p>
                       <div className="flex gap-2">
                         <button 
@@ -540,7 +540,7 @@ export const ArtistDashboard: React.FC = () => {
               </div>
             ) : communityArtworks.length === 0 ? (
               <div className="bubble-card p-20 text-center">
-                <p className="text-stone-400 font-black uppercase tracking-widest">Aucune autre œuvre trouvée pour le moment.</p>
+                <p className="text-stone-500 font-black uppercase tracking-widest">Aucune autre œuvre trouvée pour le moment.</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -587,7 +587,7 @@ export const ArtistDashboard: React.FC = () => {
             
             <div className="space-y-8">
                 <div className="group">
-                  <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-400 mb-3 ml-2 group-focus-within:text-kofi-blue transition-colors">Titre de l'œuvre</label>
+                  <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-500 mb-3 ml-2 group-focus-within:text-kofi-blue transition-colors">Titre de l'œuvre</label>
                   <div className="flex items-center gap-3">
                   <input 
                     type="text"
@@ -603,7 +603,7 @@ export const ArtistDashboard: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="group">
-                    <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-400 mb-3 ml-2">Prix (€)</label>
+                    <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-500 mb-3 ml-2">Prix (€)</label>
                     <div className="flex items-center gap-3">
                     <input 
                       type="number"
@@ -617,7 +617,7 @@ export const ArtistDashboard: React.FC = () => {
                     </div>
                   </div>
                   <div className="group">
-                    <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-400 mb-3 ml-2">Salle du Musée</label>
+                    <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-500 mb-3 ml-2">Salle du Musée</label>
                     <select 
                       value={newArtwork.room}
                       onChange={(e) => setNewArtwork({...newArtwork, room: e.target.value})}
@@ -631,7 +631,7 @@ export const ArtistDashboard: React.FC = () => {
                 </div>
 
                <div className="group">
-                 <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-400 mb-3 ml-2">Description</label>
+                 <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-500 mb-3 ml-2">Description</label>
                  <div className="flex items-start gap-3">
                  <textarea 
                    rows={4}
@@ -647,7 +647,7 @@ export const ArtistDashboard: React.FC = () => {
 
                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                  <div className="group">
-                   <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-400 mb-3 ml-2 group-focus-within:text-kofi-blue transition-colors">Couleurs dominantes (Aide vocale)</label>
+                   <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-500 mb-3 ml-2 group-focus-within:text-kofi-blue transition-colors">Couleurs dominantes (Aide vocale)</label>
                    <div className="flex items-center gap-3">
                    <input 
                      type="text"
@@ -661,7 +661,7 @@ export const ArtistDashboard: React.FC = () => {
                    </div>
                  </div>
                  <div className="group">
-                   <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-400 mb-3 ml-2 group-focus-within:text-kofi-blue transition-colors">Formes principales (Aide vocale)</label>
+                   <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-500 mb-3 ml-2 group-focus-within:text-kofi-blue transition-colors">Formes principales (Aide vocale)</label>
                    <div className="flex items-center gap-3">
                    <input 
                      type="text"
@@ -677,7 +677,7 @@ export const ArtistDashboard: React.FC = () => {
                </div>
 
                 <div className="group">
-                  <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-400 mb-3 ml-2">Photographie de l'œuvre</label>
+                  <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-stone-500 mb-3 ml-2">Photographie de l'œuvre</label>
                   <input 
                     type="file" 
                     ref={fileInputRef} 
@@ -693,10 +693,10 @@ export const ArtistDashboard: React.FC = () => {
                       <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
                     ) : (
                       <>
-                        <div className="p-5 rounded-3xl bg-white text-stone-400 shadow-lg">
+                        <div className="p-5 rounded-3xl bg-white text-stone-500 shadow-lg">
                           <ImageIcon size={32} />
                         </div>
-                        <p className="text-xs font-black text-stone-400 uppercase tracking-widest">Cliquez pour ajouter une image</p>
+                        <p className="text-xs font-black text-stone-500 uppercase tracking-widest">Cliquez pour ajouter une image</p>
                       </>
                     )}
                   </div>
@@ -719,7 +719,7 @@ export const ArtistDashboard: React.FC = () => {
                     setImagePreview(null);
                     setActiveTab('my-works');
                   }}
-                  className="w-full text-stone-400 py-4 font-black uppercase text-[10px] tracking-widest hover:text-red-500 transition-colors"
+                  className="w-full text-stone-500 py-4 font-black uppercase text-[10px] tracking-widest hover:text-red-500 transition-colors"
                 >
                   Annuler la modification
                 </button>
@@ -760,7 +760,7 @@ export const ArtistDashboard: React.FC = () => {
                 </div>
                 <button 
                   onClick={() => setSelectedArtwork(null)}
-                  className="p-4 rounded-3xl bg-stone-100 text-stone-400 hover:bg-stone-200 transition-all font-black"
+                  className="p-4 rounded-3xl bg-stone-100 text-stone-500 hover:bg-stone-200 transition-all font-black"
                 >
                   FERMER
                 </button>
@@ -768,7 +768,7 @@ export const ArtistDashboard: React.FC = () => {
 
               <div className="space-y-12">
                 <section>
-                  <h4 className="text-[10px] font-black text-stone-400 uppercase tracking-widest mb-4">Histoire de l'œuvre</h4>
+                  <h4 className="text-[10px] font-black text-stone-500 uppercase tracking-widest mb-4">Histoire de l'œuvre</h4>
                   <p className="text-lg text-stone-600 leading-relaxed italic border-l-4 border-sunny-yellow pl-8">
                     {selectedArtwork.description}
                   </p>
@@ -786,18 +786,18 @@ export const ArtistDashboard: React.FC = () => {
                 </div>
 
                 <section className="pt-8 border-t border-stone-100">
-                  <h4 className="text-[10px] font-black text-stone-400 uppercase tracking-widest mb-8">Performance Commerciale</h4>
+                  <h4 className="text-[10px] font-black text-stone-500 uppercase tracking-widest mb-8">Performance Commerciale</h4>
                   <div className="grid grid-cols-3 gap-6">
                     <div className="text-center">
-                      <div className="text-sm font-black text-stone-400 uppercase tracking-tighter mb-1">Vues</div>
+                      <div className="text-sm font-black text-stone-500 uppercase tracking-tighter mb-1">Vues</div>
                       <div className="text-2xl font-black text-kofi-blue">248</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-sm font-black text-stone-400 uppercase tracking-tighter mb-1">Favoris</div>
+                      <div className="text-sm font-black text-stone-500 uppercase tracking-tighter mb-1">Favoris</div>
                       <div className="text-2xl font-black text-berry-pink">14</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-sm font-black text-stone-400 uppercase tracking-tighter mb-1">Portée</div>
+                      <div className="text-sm font-black text-stone-500 uppercase tracking-tighter mb-1">Portée</div>
                       <div className="text-2xl font-black text-sunny-yellow">92%</div>
                     </div>
                   </div>

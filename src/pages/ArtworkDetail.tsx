@@ -39,7 +39,7 @@ export const ArtworkDetail: React.FC = () => {
       <div className={`min-h-screen flex items-center justify-center ${settings.highContrast ? 'bg-black text-white' : 'bg-mint-bg'}`}>
         <div className="flex flex-col items-center gap-6">
           <div className="w-16 h-16 border-8 border-t-kofi-blue border-stone-100 rounded-full animate-spin" />
-          <p className="font-black uppercase tracking-widest text-stone-400">Chargement de l'univers...</p>
+          <p className="font-black uppercase tracking-widest text-stone-500">Chargement de l'univers...</p>
         </div>
       </div>
     );
@@ -64,9 +64,7 @@ export const ArtworkDetail: React.FC = () => {
   };
 
   const handleAddToCart = () => {
-    addToCart(artwork);
-    announce(`${artwork.title} ajouté au panier.`);
-    visualAlert('success', `"${artwork.title}" est dans votre panier !`);
+    addToCart(artwork); // le panier affiche déjà la notification et l'annonce vocale
   };
 
   return (
@@ -77,7 +75,7 @@ export const ArtworkDetail: React.FC = () => {
         <button 
           onClick={() => navigate(-1)}
           onMouseEnter={() => announce("Retour au catalogue")}
-          className="flex items-center gap-3 text-stone-400 font-black tracking-widest mb-16 hover:text-berry-pink transition-all group"
+          className="flex items-center gap-3 text-stone-500 font-black tracking-widest mb-16 hover:text-berry-pink transition-all group"
         >
           <div className="p-3 bg-white rounded-full shadow-lg group-hover:bg-berry-pink group-hover:text-white transition-colors">
             <ArrowLeft size={24} />
@@ -113,7 +111,7 @@ export const ArtworkDetail: React.FC = () => {
             <div>
               <div className="flex items-center gap-4 mb-4">
                 <div className="h-1 w-20 bg-sunny-yellow rounded-full" />
-                <span className="text-xs font-black uppercase tracking-[0.4em] text-stone-400">Creation Originale</span>
+                <span className="text-xs font-black uppercase tracking-[0.4em] text-stone-500">Creation Originale</span>
               </div>
               <h1 className="text-6xl font-black text-stone-900 tracking-tighter serif italic leading-[0.9] mb-4 uppercase">
                 {artwork.title}
@@ -139,7 +137,7 @@ export const ArtworkDetail: React.FC = () => {
             </div>
 
             <div className={`p-8 rounded-[40px] border-4 ${settings.highContrast ? 'bg-stone-900 border-white/10' : 'bg-white border-white shadow-xl'}`}>
-              <h3 className="text-sm font-black uppercase tracking-widest text-stone-400 mb-6 flex items-center gap-2">
+              <h3 className="text-sm font-black uppercase tracking-widest text-stone-500 mb-6 flex items-center gap-2">
                 <Info size={16} /> L'histoire de l'œuvre
               </h3>
               <p className="text-lg font-medium text-stone-600 leading-relaxed mb-8">
@@ -148,11 +146,11 @@ export const ArtworkDetail: React.FC = () => {
               
               <div className="flex flex-wrap gap-4">
                 <div className="bg-stone-50 px-6 py-3 rounded-2xl flex items-center gap-2">
-                  <span className="text-[10px] font-black uppercase text-stone-400 tracking-widest">Style</span>
+                  <span className="text-[10px] font-black uppercase text-stone-500 tracking-widest">Style</span>
                   <span className="font-bold text-stone-900">{artwork.style || 'Abstrait'}</span>
                 </div>
                 <div className="bg-stone-50 px-6 py-3 rounded-2xl flex items-center gap-2">
-                  <span className="text-[10px] font-black uppercase text-stone-400 tracking-widest">Technique</span>
+                  <span className="text-[10px] font-black uppercase text-stone-500 tracking-widest">Technique</span>
                   <span className="font-bold text-stone-900">{artwork.technique || 'Peinture'}</span>
                 </div>
               </div>
@@ -171,13 +169,15 @@ export const ArtworkDetail: React.FC = () => {
               </button>
               <button 
                 onClick={handleToggleFavorite}
+                aria-label={isFavorited ? "Retirer des favoris" : "Ajouter aux favoris"}
+                aria-pressed={isFavorited}
                 onMouseEnter={() => announce(isFavorited ? "Retirer des favoris" : "Ajouter aux favoris")}
                 className={`flex-1 py-8 rounded-[40px] font-black uppercase flex items-center justify-center gap-4 transition-all border-4 active:scale-95 ${
                   isFavorited 
                     ? (settings.highContrast ? 'bg-white text-black' : 'bg-berry-pink border-berry-pink text-white shadow-lg shadow-berry-pink/30')
                     : (settings.highContrast 
                         ? 'border-white text-white hover:bg-white hover:text-black' 
-                        : 'bg-white border-stone-100 text-stone-400 hover:text-berry-pink shadow-xl')
+                        : 'bg-white border-stone-100 text-stone-500 hover:text-berry-pink shadow-xl')
                 } ${settings.extraLargeButtons ? 'h-32' : ''}`}
               >
                 <Heart size={32} fill={isFavorited ? 'currentColor' : 'none'} className={isFavorited ? 'animate-pulse' : ''} />
@@ -189,11 +189,11 @@ export const ArtworkDetail: React.FC = () => {
                   <div className="w-12 h-12 bg-sunny-yellow/10 rounded-2xl flex items-center justify-center text-sunny-yellow">
                     <Star size={24} />
                   </div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-stone-400 leading-relaxed">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-stone-500 leading-relaxed">
                     Artiste certifié par le programme Inclusion ArtHand
                   </p>
                </div>
-               <button className="text-stone-300 hover:text-kofi-blue transition-colors">
+               <button className="text-stone-500 hover:text-kofi-blue transition-colors" aria-label="Partager l'œuvre" title="Partager">
                   <Share2 size={24} />
                </button>
             </div>

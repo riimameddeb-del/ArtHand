@@ -75,21 +75,21 @@ export const OrderHistory = () => {
       <main className="max-w-4xl mx-auto px-6 py-20">
         <header className="mb-16">
           <h1 className="text-6xl font-black tracking-tighter mb-4 uppercase serif text-kofi-blue leading-none">Mes Achats</h1>
-          <p className="text-stone-400 font-bold uppercase tracking-widest text-xs">Suivez vos coups de cœur artistiques</p>
+          <p className="text-stone-500 font-bold uppercase tracking-widest text-xs">Suivez vos coups de cœur artistiques</p>
         </header>
 
         <div className="space-y-8">
           {loading ? (
             <div className="flex flex-col items-center justify-center py-20 gap-4">
               <Loader2 className="animate-spin text-kofi-blue" size={48} />
-              <p className="font-bold text-stone-400">Chargement de vos commandes...</p>
+              <p className="font-bold text-stone-500">Chargement de vos commandes...</p>
             </div>
           ) : orders.length === 0 ? (
             <div className="text-center py-20 bg-white rounded-[40px] border-4 border-white shadow-xl">
               <div className="w-20 h-20 bg-stone-50 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Package size={32} className="text-stone-300" />
               </div>
-              <p className="font-bold text-stone-400">Vous n'avez pas encore passé de commande.</p>
+              <p className="font-bold text-stone-500">Vous n'avez pas encore passé de commande.</p>
             </div>
           ) : (
             orders.map((order) => {
@@ -114,7 +114,7 @@ export const OrderHistory = () => {
                       </div>
                       <div>
                         <h3 className="font-black text-lg uppercase tracking-tight truncate max-w-[150px]">{order.id}</h3>
-                        <p className="text-xs font-bold text-stone-400">{date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                        <p className="text-xs font-bold text-stone-500">{date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
                       </div>
                     </div>
 
@@ -147,7 +147,7 @@ export const OrderHistory = () => {
                                 <img src={item.imageUrl} alt={item.title} className="w-14 h-14 rounded-xl object-cover" />
                                 <div>
                                   <p className="font-black text-xs uppercase">{item.title}</p>
-                                  <p className="text-[10px] font-bold text-stone-400">Quantité: {item.quantity}</p>
+                                  <p className="text-[10px] font-bold text-stone-500">Quantité: {item.quantity}</p>
                                 </div>
                               </div>
                               <p className="font-black text-sm">{item.price}€</p>

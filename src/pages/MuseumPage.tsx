@@ -217,6 +217,7 @@ export const MuseumPage: React.FC = () => {
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               onClick={() => move(avatarX - 200)}
+              aria-label="Avancer vers la gauche"
               className="absolute left-8 top-1/2 -translate-y-1/2 z-50 w-24 h-24 rounded-full bg-berry-pink text-white flex items-center justify-center shadow-2xl border-4 border-white active:scale-90 transition-all"
             >
               <ChevronLeft size={48} />
@@ -225,6 +226,7 @@ export const MuseumPage: React.FC = () => {
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               onClick={() => move(avatarX + 200)}
+              aria-label="Avancer vers la droite"
               className="absolute right-8 top-1/2 -translate-y-1/2 z-50 w-24 h-24 rounded-full bg-kofi-blue text-white flex items-center justify-center shadow-2xl border-4 border-white active:scale-90 transition-all"
             >
               <ChevronRight size={48} />
@@ -246,7 +248,7 @@ export const MuseumPage: React.FC = () => {
                `}>
                  <h3 className="text-2xl font-black serif mb-1">{activeArtwork.title}</h3>
                  <div className="flex items-center justify-center gap-2 mb-4">
-                    <span className="text-sm font-bold text-stone-400 tracking-tight uppercase italic">{activeArtwork.artistName}</span>
+                    <span className="text-sm font-bold text-stone-500 tracking-tight uppercase italic">{activeArtwork.artistName}</span>
                     <span className="w-1 h-1 rounded-full bg-stone-300" />
                     <span className="px-2 py-0.5 rounded-full bg-kofi-blue/10 text-[9px] font-black text-kofi-blue uppercase tracking-tighter">Artiste {activeArtwork.artistDisability}</span>
                     <span className="w-1 h-1 rounded-full bg-stone-300" />
@@ -340,7 +342,7 @@ export const MuseumPage: React.FC = () => {
                            {activeArtwork?.id !== artwork.id && <div className="absolute inset-0 bg-black/10" />}
                          </div>
                          <div className="mt-4 text-center">
-                            <div className="text-[10px] font-black uppercase tracking-widest text-stone-400">Plaque d'exposition</div>
+                            <div className="text-[10px] font-black uppercase tracking-widest text-stone-500">Plaque d'exposition</div>
                          </div>
                       </motion.div>
                    </div>
@@ -463,9 +465,9 @@ export const MuseumPage: React.FC = () => {
                     <span className="px-3 py-1 rounded-full bg-kofi-blue/10 text-[10px] font-black text-kofi-blue uppercase tracking-widest border border-kofi-blue/20">Artiste {selectedArtwork.artistDisability}</span>
                   </div>
                   <h2 className="text-4xl font-black text-kofi-blue serif mb-4">{selectedArtwork.title}</h2>
-                  <p className="text-sm font-bold text-stone-400 mb-8 italic">Par {selectedArtwork.artistName}</p>
+                  <p className="text-sm font-bold text-stone-500 mb-8 italic">Par {selectedArtwork.artistName}</p>
                   <div className="mb-6 space-y-2">
-                    <div className="text-[10px] font-black uppercase text-stone-400 tracking-widest">Couleurs & Formes</div>
+                    <div className="text-[10px] font-black uppercase text-stone-500 tracking-widest">Couleurs & Formes</div>
                     <p className="text-xs font-bold text-stone-500 bg-stone-50 p-3 rounded-xl border border-stone-100">
                       {selectedArtwork.colors}. {selectedArtwork.shapes}.
                     </p>

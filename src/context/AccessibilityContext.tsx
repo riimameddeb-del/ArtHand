@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { MotionConfig, motion, AnimatePresence } from 'framer-motion';
 import { speak } from '../lib/speech';
 import { useAuth } from '../context/AuthContext';
 import { DisabilityType, AccessibilitySettings } from '../types';
@@ -232,8 +232,12 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode, initia
 
   return (
     <AccessibilityContext.Provider value={value}>
+      {/* Animations réduites : si le système le demande, ou pour le profil Cognitif (interface simplifiée) */}
+      <MotionConfig reducedMotion={settings.simplifiedUI ? 'always' : 'user'}>
       <div 
         data-large-text={settings.largeText}
+        data-reduce-motion={settings.simplifiedUI}
+        data-high-contrast={settings.highContrast}
         className={`min-h-screen transition-all duration-500 
         ${settings.highContrast ? 'bg-black text-white' : settings.darkMode ? 'bg-stone-950 text-stone-100 dark' : 'bg-mint-bg text-stone-900'} 
         ${settings.largeText ? 'text-lg' : 'text-base font-medium'} 
@@ -283,7 +287,7 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode, initia
                   <button 
                     onClick={() => setConfirmation(null)}
                     onMouseEnter={() => announce("Bouton Non, annuler")}
-                    className="w-full py-6 bg-stone-100 text-stone-400 rounded-3xl font-black uppercase tracking-widest hover:bg-stone-200 transition-all font-sans"
+                    className="w-full py-6 bg-stone-100 text-stone-500 rounded-3xl font-black uppercase tracking-widest hover:bg-stone-200 transition-all font-sans"
                   >
                     Non, Annuler
                   </button>
@@ -294,6 +298,7 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode, initia
         </AnimatePresence>
         {children}
       </div>
+      </MotionConfig>
     </AccessibilityContext.Provider>
   );
 };

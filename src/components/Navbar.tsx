@@ -37,8 +37,9 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <nav className={`sticky top-0 z-50 px-6 py-4 ${settings.highContrast ? 'bg-black border-white' : 'bg-white/80 border-b-4 border-white backdrop-blur-xl shadow-lg shadow-[#00000005]'}`}>
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
+    <nav className={`sticky top-0 z-50 px-4 sm:px-6 py-3 sm:py-4 ${settings.highContrast ? 'bg-black border-white' : 'bg-white/80 border-b-4 border-white backdrop-blur-xl shadow-lg shadow-[#00000005]'}`}>
+      {/* Sur téléphone, les icônes passent sous le logo au lieu de sortir de l'écran */}
+      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <motion.div 
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -68,13 +69,13 @@ export const Navbar: React.FC = () => {
           </div>
         )}
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-4 w-full sm:w-auto">
           <div className="relative group">
             <motion.button 
               whileHover={{ scale: 1.1 }}
               onMouseEnter={() => handleHover("Paramètres d'accessibilité")}
               onClick={() => setShowSettings(!showSettings)}
-              className={`p-3.5 rounded-2xl ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-sunny-yellow/10 bg-white shadow-md border-2 border-white text-sunny-yellow'} ring-4 ring-sunny-yellow/20`}
+              className={`p-2.5 sm:p-3.5 rounded-2xl ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-sunny-yellow/10 bg-white shadow-md border-2 border-white text-sunny-yellow'} ring-4 ring-sunny-yellow/20`}
               aria-label="Accessibilité"
               title="Accessibilité"
             >
@@ -87,7 +88,7 @@ export const Navbar: React.FC = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
-                  className={`absolute right-0 mt-4 w-64 p-3 rounded-[32px] shadow-2xl z-50 border-4 border-white ${
+                  className={`absolute left-0 sm:left-auto sm:right-0 mt-4 w-64 p-3 rounded-[32px] shadow-2xl z-50 border-4 border-white ${
                     settings.highContrast ? 'bg-black border-white' : 'bg-white'
                   }`}
                 >
@@ -109,7 +110,7 @@ export const Navbar: React.FC = () => {
                     🚀 Mode Universel (Max)
                   </button>
 
-                  <p className={`text-[10px] font-black uppercase tracking-widest px-3 mb-1 ${settings.highContrast ? 'text-white' : 'text-stone-400'}`}>Profil d'accessibilité</p>
+                  <p className={`text-[10px] font-black uppercase tracking-widest px-3 mb-1 ${settings.highContrast ? 'text-white' : 'text-stone-500'}`}>Profil d'accessibilité</p>
                   <div className="space-y-1">
                     {disabilityOptions.map(opt => (
                     <button
@@ -132,7 +133,7 @@ export const Navbar: React.FC = () => {
                   </div>
 
                   <div className="mt-3 pt-3 border-t-2 border-stone-100 flex flex-col gap-2">
-                    <p className={`text-[10px] font-black uppercase tracking-widest px-3 ${settings.highContrast ? 'text-white' : 'text-stone-400'}`}>Thème</p>
+                    <p className={`text-[10px] font-black uppercase tracking-widest px-3 ${settings.highContrast ? 'text-white' : 'text-stone-500'}`}>Thème</p>
                     <button
                       onMouseEnter={() => handleHover(`Passer en mode ${settings.darkMode ? 'clair' : 'sombre'}`)}
                       onClick={() => updateSettings({ darkMode: !settings.darkMode, highContrast: false })}
@@ -192,7 +193,7 @@ export const Navbar: React.FC = () => {
             whileHover={{ scale: 1.1 }}
             onMouseEnter={() => handleHover("Le Musée Virtuel ArtHand")}
             onClick={() => navigate('/museum')}
-            className={`p-3.5 rounded-2xl relative ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-kofi-blue/10 bg-white shadow-md border-2 border-white text-kofi-blue'}`}
+            className={`p-2.5 sm:p-3.5 rounded-2xl relative ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-kofi-blue/10 bg-white shadow-md border-2 border-white text-kofi-blue'}`}
             aria-label="Musée Virtuel"
             title="Musée virtuel"
           >
@@ -203,8 +204,8 @@ export const Navbar: React.FC = () => {
             whileHover={{ scale: 1.1 }}
             onMouseEnter={() => handleHover("Vos Favoris")}
             onClick={() => setShowFavorites(true)}
-            className={`p-3.5 rounded-2xl relative ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-berry-pink/10 bg-white shadow-md border-2 border-white text-berry-pink'}`}
-            aria-label="Favoris"
+            className={`p-2.5 sm:p-3.5 rounded-2xl relative ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-berry-pink/10 bg-white shadow-md border-2 border-white text-berry-pink'}`}
+            aria-label={favorites.length > 0 ? `Favoris ${favorites.length}` : 'Favoris'}
             title="Favoris"
           >
             <Heart size={iconSize} fill={favorites.length > 0 ? 'currentColor' : 'none'} />
@@ -221,8 +222,8 @@ export const Navbar: React.FC = () => {
             whileHover={{ scale: 1.1 }}
             onMouseEnter={() => handleHover("Panier")}
             onClick={() => setShowCart(true)}
-            className={`p-3.5 rounded-2xl relative ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-berry-pink/10 bg-white shadow-md border-2 border-white text-berry-pink'}`}
-            aria-label="Panier"
+            className={`p-2.5 sm:p-3.5 rounded-2xl relative ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-berry-pink/10 bg-white shadow-md border-2 border-white text-berry-pink'}`}
+            aria-label={items.length > 0 ? `Panier ${items.length}` : 'Panier'}
             title="Panier"
           >
             <ShoppingCart size={iconSize} />
@@ -240,7 +241,7 @@ export const Navbar: React.FC = () => {
               whileHover={{ scale: 1.1 }}
               onMouseEnter={() => handleHover("Mes Commandes")}
               onClick={() => navigate('/history')}
-              className={`p-3.5 rounded-2xl ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-kofi-blue/10 bg-white shadow-md border-2 border-white text-kofi-blue'}`}
+              className={`p-2.5 sm:p-3.5 rounded-2xl ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-kofi-blue/10 bg-white shadow-md border-2 border-white text-kofi-blue'}`}
               aria-label="Historique"
               title="Mes commandes"
             >
@@ -253,7 +254,7 @@ export const Navbar: React.FC = () => {
               whileHover={{ scale: 1.1 }}
               onMouseEnter={() => handleHover("Espace Artiste")}
               onClick={() => navigate('/artist/dashboard')}
-              className={`p-3.5 rounded-2xl ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-kofi-blue/10 bg-white shadow-md border-2 border-white text-kofi-blue'}`}
+              className={`p-2.5 sm:p-3.5 rounded-2xl ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-kofi-blue/10 bg-white shadow-md border-2 border-white text-kofi-blue'}`}
               aria-label="Espace Artiste"
               title="Espace artiste"
             >
@@ -272,7 +273,7 @@ export const Navbar: React.FC = () => {
                 navigate('/auth');
               }
             }}
-            className={`px-5 py-3 rounded-2xl flex items-center gap-2 ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'bg-kofi-blue text-white shadow-xl shadow-kofi-blue/20 font-bold'}`}
+            className={`px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl flex items-center gap-2 ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'bg-kofi-blue text-white shadow-xl shadow-kofi-blue/20 font-bold'}`}
             aria-label="Profil"
           >
             <User size={iconSize} />
@@ -288,7 +289,7 @@ export const Navbar: React.FC = () => {
                 logout();
                 navigate('/');
               }}
-              className={`p-3.5 rounded-2xl ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-red-50 text-red-500 border-2 border-white bg-white shadow-md'}`}
+              className={`p-2.5 sm:p-3.5 rounded-2xl ${settings.largeIcons ? 'scale-125' : ''} ${settings.highContrast ? 'bg-white text-black' : 'hover:bg-red-50 text-red-500 border-2 border-white bg-white shadow-md'}`}
               aria-label="Déconnexion"
               title="Se déconnecter"
             >

@@ -100,7 +100,7 @@ export const AuthPage = () => {
                 handleHover("Passer à l'onglet connexion");
               }}
               onMouseEnter={() => handleHover("Onglet Connexion")}
-              className={`flex-1 py-3 rounded-full font-black text-xs uppercase tracking-widest transition-all ${isLogin ? 'bg-kofi-blue text-white shadow-lg' : 'text-stone-400'}`}
+              className={`flex-1 py-3 rounded-full font-black text-xs uppercase tracking-widest transition-all ${isLogin ? 'bg-kofi-blue text-white shadow-lg' : 'text-stone-500'}`}
             >
               Connexion
             </button>
@@ -110,7 +110,7 @@ export const AuthPage = () => {
                 handleHover("Passer à l'onglet inscription");
               }}
               onMouseEnter={() => handleHover("Onglet Inscription")}
-              className={`flex-1 py-3 rounded-full font-black text-xs uppercase tracking-widest transition-all ${!isLogin ? 'bg-berry-pink text-white shadow-lg' : 'text-stone-400'}`}
+              className={`flex-1 py-3 rounded-full font-black text-xs uppercase tracking-widest transition-all ${!isLogin ? 'bg-berry-pink text-white shadow-lg' : 'text-stone-500'}`}
             >
               Inscription
             </button>
@@ -131,7 +131,7 @@ export const AuthPage = () => {
             <motion.div 
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
-              className="mb-8 p-4 rounded-2xl bg-green-50 border-2 border-green-100 text-green-600 text-xs font-black uppercase tracking-tight flex items-center gap-3"
+              className="mb-8 p-4 rounded-2xl bg-green-50 border-2 border-green-100 text-green-800 text-xs font-black uppercase tracking-tight flex items-center gap-3"
             >
               <div className="w-6 h-6 rounded-full bg-green-500 text-white flex items-center justify-center shrink-0">✓</div>
               {successMessage}
@@ -140,7 +140,7 @@ export const AuthPage = () => {
 
           <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
             <div>
-              <label className="block text-xs font-black uppercase tracking-[0.2em] text-stone-400 mb-3 ml-1">Email</label>
+              <label className="block text-xs font-black uppercase tracking-[0.2em] text-stone-500 mb-3 ml-1">Email</label>
               <input 
                 type="email"
                 required
@@ -153,7 +153,7 @@ export const AuthPage = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-black uppercase tracking-[0.2em] text-stone-400 mb-3 ml-1">Mot de passe</label>
+              <label className="block text-xs font-black uppercase tracking-[0.2em] text-stone-500 mb-3 ml-1">Mot de passe</label>
               <div className="relative">
                 <input 
                   type={showPassword ? 'text' : 'password'}
@@ -167,7 +167,8 @@ export const AuthPage = () => {
                 <button 
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-kofi-blue transition-colors"
+                  aria-label={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+                  className="absolute right-5 top-1/2 -translate-y-1/2 text-stone-500 hover:text-kofi-blue transition-colors"
                 >
                   {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
@@ -181,7 +182,7 @@ export const AuthPage = () => {
                 className="space-y-6"
               >
                 <div>
-                  <label className="block text-xs font-black uppercase tracking-[0.2em] text-stone-400 mb-4 ml-1 flex items-center gap-2">
+                  <label className="block text-xs font-black uppercase tracking-[0.2em] text-stone-500 mb-4 ml-1 flex items-center gap-2">
                     <User size={14} className="text-berry-pink" /> Je suis un
                   </label>
                   <div className="grid grid-cols-2 gap-3">
@@ -193,7 +194,7 @@ export const AuthPage = () => {
                         handleHover("Sélectionné : Acheteur");
                       }}
                       onMouseEnter={() => handleHover("Choisir Acheteur")}
-                      className={`py-4 rounded-2xl border-2 font-bold transition-all text-sm ${role === 'buyer' ? 'bg-kofi-blue/10 border-kofi-blue text-kofi-blue' : 'bg-white border-stone-100 text-stone-400'}`}
+                      className={`py-4 rounded-2xl border-2 font-bold transition-all text-sm ${role === 'buyer' ? 'bg-kofi-blue/10 border-kofi-blue text-kofi-blue' : 'bg-white border-stone-100 text-stone-500'}`}
                     >
                       Acheteur
                     </button>
@@ -205,7 +206,7 @@ export const AuthPage = () => {
                         handleHover("Sélectionné : Artiste. Veuillez choisir votre type d'accessibilité.");
                       }}
                       onMouseEnter={() => handleHover("Choisir Artiste")}
-                      className={`py-4 rounded-2xl border-2 font-bold transition-all text-sm ${role === 'artist' ? 'bg-berry-pink/10 border-berry-pink text-berry-pink' : 'bg-white border-stone-100 text-stone-400'}`}
+                      className={`py-4 rounded-2xl border-2 font-bold transition-all text-sm ${role === 'artist' ? 'bg-berry-pink/10 border-berry-pink text-berry-pink' : 'bg-white border-stone-100 text-stone-500'}`}
                     >
                       Artiste
                     </button>
@@ -216,10 +217,10 @@ export const AuthPage = () => {
                     (il peut toujours utiliser le menu d'accessibilité ⚙️). */}
                 {role === 'artist' && (
                   <div>
-                    <label className="block text-xs font-black uppercase tracking-[0.2em] text-stone-400 mb-1 ml-1 flex items-center gap-2">
+                    <label className="block text-xs font-black uppercase tracking-[0.2em] text-stone-500 mb-1 ml-1 flex items-center gap-2">
                       <Accessibility size={14} className="text-sunny-yellow" /> Accessibilité
                     </label>
-                    <p className="text-xs text-stone-400 mb-4 ml-1">L'interface s'adaptera à votre profil. Vous pourrez le modifier dans votre profil.</p>
+                    <p className="text-xs text-stone-500 mb-4 ml-1">L'interface s'adaptera à votre profil. Vous pourrez le modifier dans votre profil.</p>
                     <div className="grid grid-cols-1 gap-2">
                       {disabilityOptions.map((opt) => (
                         <button
@@ -230,7 +231,7 @@ export const AuthPage = () => {
                             handleHover(`Accessibilité choisie : ${opt.label}`);
                           }}
                           onMouseEnter={() => handleHover(`Choisir mode ${opt.label}`)}
-                          className={`w-full flex items-center justify-between px-6 py-4 rounded-2xl border-2 transition-all ${disability === opt.id ? 'bg-sunny-yellow/10 border-sunny-yellow text-stone-800' : 'bg-white border-stone-100 text-stone-400'}`}
+                          className={`w-full flex items-center justify-between px-6 py-4 rounded-2xl border-2 transition-all ${disability === opt.id ? 'bg-sunny-yellow/10 border-sunny-yellow text-stone-800' : 'bg-white border-stone-100 text-stone-500'}`}
                         >
                           <div className="flex items-center gap-3">
                             <span className="text-xl">{opt.icon}</span>
@@ -298,7 +299,7 @@ export const AuthPage = () => {
             </div>
           </form>
 
-          <p className="mt-8 text-center text-xs font-bold text-stone-400 uppercase tracking-widest">
+          <p className="mt-8 text-center text-xs font-bold text-stone-500 uppercase tracking-widest">
             {isLogin ? "Pas encore de compte ? " : "Déjà inscrit ? "}
             <button 
               onClick={() => {

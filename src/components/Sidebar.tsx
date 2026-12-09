@@ -98,6 +98,7 @@ export const Sidebar: React.FC<{ filters: FilterState, setFilters: React.Dispatc
           <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-berry-pink mb-6">Budget Max</h3>
           <input 
             type="range" 
+            aria-label="Budget maximum en euros"
             min="0" 
             max="5000" 
             step="100"
@@ -114,7 +115,7 @@ export const Sidebar: React.FC<{ filters: FilterState, setFilters: React.Dispatc
 
       <button 
         onClick={() => setFilters({ disability: [], styles: [], techniques: [], priceRange: [0, 5000] })}
-        className="w-full mt-12 py-4 rounded-3xl bg-mint-bg/50 text-stone-400 text-xs font-black uppercase tracking-widest hover:bg-berry-pink/10 hover:text-berry-pink transition-all duration-300"
+        className="w-full mt-12 py-4 rounded-3xl bg-mint-bg/50 text-stone-500 text-xs font-black uppercase tracking-widest hover:bg-berry-pink/10 hover:text-berry-pink transition-all duration-300"
       >
         Réinitialiser tout
       </button>

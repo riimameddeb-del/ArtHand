@@ -288,7 +288,7 @@ const CheckoutForm = ({ clientSecret, isMock }: { clientSecret: string; isMock?:
         </div>
         <h2 className="text-5xl font-black text-stone-900 mb-4 uppercase serif italic">Félicitations !</h2>
         <div className="bg-white p-10 rounded-[40px] shadow-2xl border-4 border-stone-50 max-w-lg mx-auto mb-10">
-          <p className="text-stone-400 font-black uppercase text-[10px] tracking-widest mb-4">Numéro de Commande</p>
+          <p className="text-stone-500 font-black uppercase text-[10px] tracking-widest mb-4">Numéro de Commande</p>
           <div className="text-3xl font-black text-kofi-blue mb-6 font-mono tracking-tighter">
             {orderNumber || 'TRAITEMENT EN COURS...'}
           </div>
@@ -330,7 +330,7 @@ const CheckoutForm = ({ clientSecret, isMock }: { clientSecret: string; isMock?:
                 initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
                 className="space-y-4"
               >
-                 <label className="text-xs font-black uppercase tracking-widest text-stone-400 ml-4 flex items-center gap-2">
+                 <label className="text-xs font-black uppercase tracking-widest text-stone-500 ml-4 flex items-center gap-2">
                     <CardIcon size={14} /> Numéro de Carte
                  </label>
                  <div className={`${largeInputClass} flex items-center`}>
@@ -368,7 +368,7 @@ const CheckoutForm = ({ clientSecret, isMock }: { clientSecret: string; isMock?:
                 initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
                 className="space-y-4"
               >
-                 <label className="text-xs font-black uppercase tracking-widest text-stone-400 ml-4">Nom du titulaire</label>
+                 <label className="text-xs font-black uppercase tracking-widest text-stone-500 ml-4">Nom du titulaire</label>
                  <input 
                   type="text" 
                   placeholder="NOM DU TITULAIRE"
@@ -396,7 +396,7 @@ const CheckoutForm = ({ clientSecret, isMock }: { clientSecret: string; isMock?:
                 className="grid grid-cols-2 gap-6"
               >
                 <div className="space-y-4">
-                  <label className="text-xs font-black uppercase tracking-widest text-stone-400 ml-4">Expiration</label>
+                  <label className="text-xs font-black uppercase tracking-widest text-stone-500 ml-4">Expiration</label>
                   <div className={largeInputClass}>
                     {isMock ? (
                       <input 
@@ -418,7 +418,7 @@ const CheckoutForm = ({ clientSecret, isMock }: { clientSecret: string; isMock?:
                 </div>
                 {!settings.simplifiedUI && (
                   <div className="space-y-4">
-                    <label className="text-xs font-black uppercase tracking-widest text-stone-400 ml-4">CVV</label>
+                    <label className="text-xs font-black uppercase tracking-widest text-stone-500 ml-4">CVV</label>
                     <div className={largeInputClass}>
                       {isMock ? (
                         <input 
@@ -457,7 +457,7 @@ const CheckoutForm = ({ clientSecret, isMock }: { clientSecret: string; isMock?:
                 initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
                 className="space-y-4"
               >
-                 <label className="text-xs font-black uppercase tracking-widest text-stone-400 ml-4">Code CVC (Dos de la carte)</label>
+                 <label className="text-xs font-black uppercase tracking-widest text-stone-500 ml-4">Code CVC (Dos de la carte)</label>
                  <div className={largeInputClass}>
                     {isMock ? (
                       <input 
@@ -495,11 +495,12 @@ const CheckoutForm = ({ clientSecret, isMock }: { clientSecret: string; isMock?:
               onClick={() => setCurrentStep(prev => Math.max(0, prev - 1))}
               disabled={currentStep === 0}
               onMouseEnter={() => announce("Précédent")}
+              aria-label="Étape précédente"
               className="p-6 rounded-full bg-stone-200 text-stone-500 disabled:opacity-30 active:scale-90 transition-transform"
              >
                 <ChevronLeft size={32} />
              </button>
-             <span className="font-black text-stone-400 uppercase tracking-widest text-sm">Étape {currentStep + 1} / {steps.length}</span>
+             <span className="font-black text-stone-500 uppercase tracking-widest text-sm">Étape {currentStep + 1} / {steps.length}</span>
              {currentStep < steps.length - 1 ? (
                <button
                 type="button"
@@ -508,6 +509,7 @@ const CheckoutForm = ({ clientSecret, isMock }: { clientSecret: string; isMock?:
                   announce("Suivant : tapez votre " + steps[currentStep+1].name);
                 }}
                 onMouseEnter={() => announce("Suivant")}
+                aria-label="Étape suivante"
                 className="p-6 rounded-full bg-kofi-blue text-white shadow-xl shadow-kofi-blue/20 active:scale-90 transition-transform"
                >
                   <ChevronRight size={32} />
@@ -542,7 +544,7 @@ const CheckoutForm = ({ clientSecret, isMock }: { clientSecret: string; isMock?:
 
         <div className="flex items-center justify-center gap-3 pt-6 group">
           <ShieldCheck size={24} className="text-green-500 group-hover:scale-110 transition-transform" />
-          <span className="text-[11px] font-black uppercase text-stone-400 tracking-[0.25em]">Paiement sécurisé SSL 256-bit</span>
+          <span className="text-[11px] font-black uppercase text-stone-500 tracking-[0.25em]">Paiement sécurisé SSL 256-bit</span>
         </div>
       </form>
     </div>
@@ -590,13 +592,13 @@ export const CheckoutPage = () => {
   }
 
   return (
-    <div className={`min-h-screen pb-24 transition-colors duration-500 ${settings.highContrast ? 'bg-black text-white' : 'bg-mint-bg'}`}>
+    <div className={`min-h-screen pb-24 overflow-x-hidden transition-colors duration-500 ${settings.highContrast ? 'bg-black text-white' : 'bg-mint-bg'}`}>
       <Navbar />
       <div className="max-w-7xl mx-auto px-6 py-12">
         <button 
           onClick={() => navigate(-1)}
           onMouseEnter={() => announce("Retour à la page précédente")}
-          className="flex items-center gap-3 text-stone-400 font-black tracking-widest mb-16 hover:text-berry-pink transition-all group"
+          className="flex items-center gap-3 text-stone-500 font-black tracking-widest mb-16 hover:text-berry-pink transition-all group"
         >
           <div className="p-3 bg-white rounded-full shadow-lg group-hover:bg-berry-pink group-hover:text-white transition-colors">
             <ArrowLeft size={24} />
@@ -625,7 +627,7 @@ export const CheckoutPage = () => {
                       <div>
                         <p className="font-black text-xl uppercase text-kofi-blue leading-none mb-2">{item.title}</p>
                         <div className="flex items-center gap-3">
-                          <p className="text-stone-400 text-[10px] font-black uppercase tracking-widest">{item.price}€ / unité</p>
+                          <p className="text-stone-500 text-[10px] font-black uppercase tracking-widest">{item.price}€ / unité</p>
                           <div className="w-1.5 h-1.5 rounded-full bg-stone-200" />
                           <p className="text-berry-pink text-[10px] font-black uppercase tracking-widest">Sous-total: {item.price * item.quantity}€</p>
                         </div>
@@ -668,15 +670,15 @@ export const CheckoutPage = () => {
             }`}>
               <div className="flex items-center justify-between mb-16">
                  <div className="flex items-center gap-6">
-                    <div className="w-20 h-20 rounded-[32px] bg-stone-50 flex items-center justify-center text-stone-400 shadow-inner">
+                    <div className="w-20 h-20 rounded-[32px] bg-stone-50 flex items-center justify-center text-stone-500 shadow-inner">
                       <CardIcon size={40} />
                     </div>
                     <div>
                       <h3 className="text-3xl font-black uppercase tracking-tight serif italic">Paiement</h3>
-                      <p className="text-stone-400 text-xs font-black uppercase tracking-[0.2em] mt-1">Transaction 100% Cryptée</p>
+                      <p className="text-stone-500 text-xs font-black uppercase tracking-[0.2em] mt-1">Transaction 100% Cryptée</p>
                     </div>
                  </div>
-                 <div className="flex gap-3 opacity-20">
+                 <div className="hidden sm:flex gap-3 opacity-20">
                     <div className="w-12 h-8 bg-stone-200 rounded-lg"></div>
                     <div className="w-12 h-8 bg-stone-200 rounded-lg"></div>
                  </div>

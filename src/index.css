@@ -2,9 +2,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-kofi-blue: #29abe0;
-  --color-berry-pink: #ff5e5b;
+  /* Teintes assombries pour un contraste lisible (WCAG AA ≥ 4.5:1 avec du texte blanc) */
+  --color-kofi-blue: #14759e;
+  --color-berry-pink: #d32f2f;
   --color-sunny-yellow: #f9c80e;
+  /* Gris de texte secondaire un peu plus foncé : lisible sur le fond menthe (≥ 4.5:1) */
+  --color-stone-500: #6f6761;
   --color-mint-bg: #f4f7f6;
   
   --font-serif: "Fredoka", sans-serif;
@@ -91,3 +94,27 @@
 @utility accessible-button {
   @apply transition-all duration-300 ease-out rounded-full font-bold uppercase tracking-widest active:scale-95 hover:shadow-lg;
 }
+
+/* Animations réduites : préférence système ou profil Cognitif */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+[data-reduce-motion="true"] *, [data-reduce-motion="true"] *::before, [data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;
+}
+
+/* Focus clavier toujours visible */
+:focus-visible { outline: 3px solid #14759e; outline-offset: 3px; }
+
+/* Contraste élevé (profil Aveugle) : aucun texte gris ou coloré pâle.
+   Texte blanc sur fond sombre, texte noir dans les cartes blanches. */
+[data-high-contrast="true"] :is(.text-stone-300, .text-stone-400, .text-stone-500, .text-stone-600, .text-stone-700, .text-stone-800, .text-stone-900,
+  .text-berry-pink, .text-kofi-blue, .text-red-500, .text-green-500) {
+  color: #ffffff !important;
+}
+[data-high-contrast="true"] :is(.bg-white, .bg-stone-50, .bg-stone-100, .bg-sunny-yellow) :is(.text-stone-300, .text-stone-400, .text-stone-500, .text-stone-600, .text-stone-700, .text-stone-800, .text-stone-900,
+  .text-berry-pink, .text-kofi-blue, .text-red-500, .text-green-500, .text-white):not(.bg-black):not(.bg-black *) {
+  color: #000000 !important;
+}
+[data-high-contrast="true"] :is(.opacity-60, .opacity-50, .opacity-40) { opacity: 1 !important; }
+[data-high-contrast="true"] :focus-visible { outline: 4px solid #f9c80e; outline-offset: 3px; }

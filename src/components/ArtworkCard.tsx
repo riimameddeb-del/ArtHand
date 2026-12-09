@@ -63,10 +63,11 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({ artwork, view = 'grid'
           className={`absolute top-4 right-4 p-3 rounded-2xl transition-all duration-300 z-[20] pointer-events-auto active:scale-90 ${
             isFavorited 
               ? (settings.highContrast ? 'bg-white text-black' : 'bg-berry-pink text-white shadow-lg shadow-berry-pink/30') 
-              : (settings.highContrast ? 'bg-black text-white border-2 border-white' : 'bg-white/90 backdrop-blur-md text-stone-400 hover:text-berry-pink hover:scale-110')
+              : (settings.highContrast ? 'bg-black text-white border-2 border-white' : 'bg-white/90 backdrop-blur-md text-stone-500 hover:text-berry-pink hover:scale-110')
           } ${settings.largeIcons ? 'scale-110' : ''}`}
           onMouseEnter={() => announce(isFavorited ? "Retirer des favoris" : "Ajouter aux favoris")}
           aria-pressed={isFavorited}
+          aria-label={isFavorited ? `Retirer ${artwork.title} des favoris` : `Ajouter ${artwork.title} aux favoris`}
         >
           <Heart size={iconSize} fill={isFavorited ? 'currentColor' : 'none'} className={isFavorited ? 'animate-pulse' : ''} />
         </button>
@@ -76,12 +77,13 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({ artwork, view = 'grid'
               e.stopPropagation();
               onAddToCart?.(artwork);
             }}
-            className={`absolute bottom-4 right-4 p-4 rounded-3xl translate-y-20 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ${
+            className={`absolute bottom-4 right-4 p-4 rounded-3xl translate-y-20 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 transition-all duration-500 ${
               settings.highContrast ? 'bg-white text-black' : 'bg-kofi-blue text-white shadow-xl shadow-kofi-blue/40'
             } ${settings.largeIcons ? 'scale-125' : ''}
               ${settings.extraLargeButtons || settings.simplifiedUI ? 'min-h-[70px] min-w-[70px] flex items-center justify-center translate-y-0 opacity-100' : ''}
             `}
             onMouseEnter={() => announce(`Ajouter ${artwork.title} au panier`)}
+            aria-label={`Ajouter ${artwork.title} au panier`}
           >
             <div className="flex items-center gap-2">
               <ShoppingCart size={iconSize} />
@@ -95,7 +97,7 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({ artwork, view = 'grid'
         <div className={`flex justify-between items-start ${isList ? 'mb-2' : 'mb-3'}`}>
           <div>
             <h3 className={`font-black serif text-kofi-blue ${settings.largeText ? (isList ? 'text-3xl' : 'text-2xl') : (isList ? 'text-2xl' : 'text-xl')} leading-tight mb-1`}>{artwork.title}</h3>
-            <p className={`text-sm font-semibold font-sans ${settings.highContrast ? 'text-gray-300' : 'text-stone-400'}`}>par {artwork.artistName}</p>
+            <p className={`text-sm font-semibold font-sans ${settings.highContrast ? 'text-gray-300' : 'text-stone-500'}`}>par {artwork.artistName}</p>
           </div>
           <div className="flex flex-col items-end">
             <span className={`font-black serif text-berry-pink ${settings.largeText ? 'text-3xl' : 'text-2xl'}`}>
@@ -112,8 +114,8 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({ artwork, view = 'grid'
               className={i < Math.floor(artwork.rating) ? 'fill-sunny-yellow text-sunny-yellow' : 'text-stone-200'} 
             />
           ))}
-          <span className="text-[11px] text-stone-400 ml-2 font-black uppercase tracking-widest">{artwork.reviewCount} avis</span>
-          {isList && <span className="text-[11px] text-stone-400 ml-4 font-black uppercase tracking-widest border-l pl-4 border-stone-200">{artwork.style}</span>}
+          <span className="text-[11px] text-stone-500 ml-2 font-black uppercase tracking-widest">{artwork.reviewCount} avis</span>
+          {isList && <span className="text-[11px] text-stone-500 ml-4 font-black uppercase tracking-widest border-l pl-4 border-stone-200">{artwork.style}</span>}
         </div>
 
         <div className={`flex gap-3 ${isList ? 'max-w-sm' : ''}`}>

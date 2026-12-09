@@ -117,7 +117,7 @@ export const VocalWizard = () => {
               className="bg-white rounded-[60px] p-12 border-8 border-sunny-yellow"
             >
               <div className="flex justify-center mb-8">
-                <div className={`w-24 h-24 rounded-full flex items-center justify-center ${isListening ? 'bg-berry-pink animate-pulse' : 'bg-stone-100 text-stone-400'}`}>
+                <div className={`w-24 h-24 rounded-full flex items-center justify-center ${isListening ? 'bg-berry-pink animate-pulse' : 'bg-stone-100 text-stone-500'}`}>
                    {isListening ? <Mic size={48} className="text-white" /> : <Mic size={48} />}
                 </div>
               </div>

@@ -48,7 +48,7 @@ export const ProfilePage = () => {
           </div>
           <div>
             <h1 className="text-5xl font-black tracking-tighter text-kofi-blue uppercase leading-none mb-2">{profile.displayName}</h1>
-            <p className="text-stone-400 font-bold uppercase tracking-[0.2em] text-[10px] flex items-center gap-2">
+            <p className="text-stone-500 font-bold uppercase tracking-[0.2em] text-[10px] flex items-center gap-2">
               <Shield size={12} className="text-sunny-yellow" />
               Compte {user?.role === 'artist' ? 'Artiste' : 'Acheteur'}
             </p>
@@ -64,25 +64,27 @@ export const ProfilePage = () => {
               </h3>
               <div className="space-y-6">
                 <div>
-                  <label className="block text-[10px] font-black uppercase text-stone-400 mb-2 ml-2">Nom complet</label>
+                  <label className="block text-[10px] font-black uppercase text-stone-500 mb-2 ml-2">Nom complet</label>
                   <div className="relative">
                     <User className="absolute left-6 top-1/2 -translate-y-1/2 text-stone-300" size={18} />
                     <input 
                       type="text" 
                       value={profile.displayName}
                       onChange={(e) => setProfile({...profile, displayName: e.target.value})}
+                      aria-label="Nom complet"
                       className="w-full pl-16 pr-6 py-4 rounded-3xl bg-mint-bg/50 border-2 border-white focus:bg-white focus:shadow-xl transition-all font-bold"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[10px] font-black uppercase text-stone-400 mb-2 ml-2">Email</label>
+                  <label className="block text-[10px] font-black uppercase text-stone-500 mb-2 ml-2">Email</label>
                   <div className="relative opacity-60">
                     <Mail className="absolute left-6 top-1/2 -translate-y-1/2 text-stone-300" size={18} />
                     <input 
                       type="email" 
                       value={profile.email}
                       disabled
+                      aria-label="Email (non modifiable)"
                       className="w-full pl-16 pr-6 py-4 rounded-3xl bg-mint-bg/50 border-2 border-white font-bold cursor-not-allowed"
                     />
                   </div>
@@ -107,7 +109,7 @@ export const ProfilePage = () => {
                 <Heart size={24} className="text-berry-pink" />
                 Profil d'accessibilité
               </h3>
-              <p className="text-sm text-stone-400 -mt-4 mb-8">Choisissez « Standard » si vous n'avez besoin d'aucune adaptation.</p>
+              <p className="text-sm text-stone-500 -mt-4 mb-8">Choisissez « Standard » si vous n'avez besoin d'aucune adaptation.</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {disabilityOptions.map((opt) => (
                   <button
@@ -124,7 +126,7 @@ export const ProfilePage = () => {
                     `}
                   >
                     <div className="font-black uppercase tracking-widest text-xs mb-1">{opt.label}</div>
-                    <div className={`text-[10px] font-medium opacity-60 ${settings.disabilityType === opt.id ? 'text-white' : 'text-stone-400'}`}>
+                    <div className={`text-[10px] font-medium opacity-60 ${settings.disabilityType === opt.id ? 'text-white' : 'text-stone-500'}`}>
                       {opt.desc}
                     </div>
                     {settings.disabilityType === opt.id && (
@@ -139,8 +141,8 @@ export const ProfilePage = () => {
           </div>
 
           <aside className="space-y-8">
-            <div className={`p-8 bubble-card ${settings.highContrast ? 'border-white bg-black' : ''}`}>
-              <h4 className="font-black text-xs uppercase tracking-[0.2em] text-stone-400 mb-8 flex items-center gap-2">
+            <div className={`p-6 bubble-card ${settings.highContrast ? 'border-white bg-black' : ''}`}>
+              <h4 className="font-black text-xs uppercase tracking-[0.2em] text-stone-500 mb-8 flex items-center gap-2">
                 <Sliders size={14} />
                 Accessibilité
               </h4>
@@ -149,28 +151,28 @@ export const ProfilePage = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <Volume2 size={24} className={settings.vocalGuidance ? 'text-berry-pink' : 'text-stone-300'} />
-                      <span className="text-sm font-black uppercase tracking-tighter">Assistant Vocal : {settings.vocalGuidance ? 'Activé' : 'Désactivé'}</span>
+                      <span className="text-sm font-black uppercase tracking-tighter leading-tight">Assistant vocal : {settings.vocalGuidance ? 'activé' : 'désactivé'}</span>
                     </div>
                   </div>
                   
                   <button
                     onMouseEnter={() => announce(settings.vocalGuidance ? "L'assistant vocal est activé. Cliquez pour désactiver." : "L'assistant vocal est désactivé. Cliquez pour activer.")}
                     onClick={() => setVocalGuidance(!settings.vocalGuidance)}
-                    className={`w-full h-24 rounded-[30px] flex items-center justify-between px-8 transition-all relative overflow-hidden group border-4 ${
+                    className={`w-full h-16 rounded-[24px] flex items-center justify-between gap-2 px-4 transition-all relative overflow-hidden group border-4 ${
                       settings.vocalGuidance 
                         ? 'bg-berry-pink border-berry-pink text-white shadow-xl shadow-berry-pink/30' 
-                        : 'bg-stone-100 border-stone-200 text-stone-400 hover:border-stone-300'
+                        : 'bg-stone-100 border-stone-200 text-stone-500 hover:border-stone-300'
                     }`}
                   >
-                    <span className="font-black uppercase tracking-[0.2em] text-sm relative z-10">
+                    <span className="font-black uppercase tracking-wide text-xs relative z-10">
                       {settings.vocalGuidance ? 'Désactiver' : 'Activer'}
                     </span>
-                    <div className={`w-16 h-8 rounded-full border-4 relative transition-all duration-500 ${
+                    <div className={`shrink-0 w-12 h-7 rounded-full border-4 relative transition-all duration-500 ${
                       settings.vocalGuidance ? 'bg-white border-white' : 'bg-stone-300 border-stone-300'
                     }`}>
                       <motion.div 
-                        animate={{ x: settings.vocalGuidance ? 32 : 0 }}
-                        className={`absolute top-1 left-1 w-4 h-4 rounded-full ${
+                        animate={{ x: settings.vocalGuidance ? 20 : 0 }}
+                        className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full ${
                           settings.vocalGuidance ? 'bg-berry-pink' : 'bg-white'
                         }`}
                       />

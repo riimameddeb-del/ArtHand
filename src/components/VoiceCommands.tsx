@@ -129,7 +129,8 @@ export const VoiceCommands: React.FC = () => {
     return () => window.removeEventListener(DICTATION_EVENT, onDictation);
   }, [enabled, hasInteracted, paused, start, stop]);
 
-  if (!enabled) return null;
+  // Avant le premier clic, le bouton « Activer l'audio » occupe le bas de l'écran : on attend
+  if (!enabled || !hasInteracted) return null;
 
   return (
     <div className="fixed bottom-6 left-6 z-[9000] flex flex-col items-start gap-2">
@@ -157,7 +158,7 @@ export const VoiceCommands: React.FC = () => {
             announce('Commandes vocales en pause.', true);
           }
         }}
-        aria-label={paused ? 'Activer les commandes vocales' : 'Mettre en pause les commandes vocales'}
+        aria-pressed={!paused}
         title={paused ? 'Activer les commandes vocales' : 'Commandes vocales actives (dites « aide »)'}
         className={`flex items-center gap-3 px-5 py-4 rounded-full font-black text-sm shadow-2xl transition-all
           ${paused ? 'bg-stone-200 text-stone-600' : 'bg-berry-pink text-white'}

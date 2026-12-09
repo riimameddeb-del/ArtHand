@@ -64,7 +64,7 @@ export const Marketplace: React.FC = () => {
                <div className="w-3 h-3 rounded-full bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.6)] animate-pulse"></div>
             </div>
             <h1 className="text-6xl md:text-8xl font-black tracking-tighter mb-6 uppercase serif text-kofi-blue leading-[0.9]">Découvrir</h1>
-            <p className={`text-xl font-medium ${settings.highContrast ? 'text-gray-400' : 'text-stone-500/80'} mb-10`}>
+            <p className={`text-xl font-medium ${settings.highContrast ? 'text-gray-400' : 'text-stone-500'} mb-10`}>
               Des créations pleines de vie, nées de perspectives uniques. Soutenez l'art inclusif avec passion.
             </p>
 
@@ -102,6 +102,8 @@ export const Marketplace: React.FC = () => {
             <div className={`hidden md:flex p-1 rounded-[32px] ${settings.highContrast ? 'bg-white border-4 border-white' : 'bg-white shadow-xl shadow-stone-200/50 border-4 border-white'}`}>
               <button 
                 onClick={() => setView('grid')}
+                aria-label="Affichage en grille"
+                aria-pressed={view === 'grid'}
                 className={`p-3.5 rounded-2xl transition-all duration-300 ${
                   view === 'grid' 
                     ? (settings.highContrast ? 'bg-black text-white' : 'bg-kofi-blue text-white shadow-lg') 
@@ -112,6 +114,8 @@ export const Marketplace: React.FC = () => {
               </button>
               <button 
                 onClick={() => setView('list')}
+                aria-label="Affichage en liste"
+                aria-pressed={view === 'list'}
                 className={`p-3.5 rounded-2xl transition-all duration-300 ${
                   view === 'list' 
                     ? (settings.highContrast ? 'bg-black text-white' : 'bg-kofi-blue text-white shadow-lg') 
@@ -161,7 +165,7 @@ export const Marketplace: React.FC = () => {
                   <X size={48} className="text-berry-pink" />
                 </div>
                 <h3 className="text-3xl font-black mb-4 serif text-kofi-blue">Oups ! Rien ici...</h3>
-                <p className="text-stone-400 font-medium text-lg">Aucune création ne correspond à vos envies actuelles.<br/>Essayez d'autres filtres !</p>
+                <p className="text-stone-500 font-medium text-lg">Aucune création ne correspond à vos envies actuelles.<br/>Essayez d'autres filtres !</p>
               </motion.div>
             )}
           </div>

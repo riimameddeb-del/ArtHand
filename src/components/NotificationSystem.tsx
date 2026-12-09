@@ -13,7 +13,7 @@ export const NotificationSystem: React.FC = () => {
   const { notifications, removeNotification } = useAccessibility();
 
   return (
-    <div className="fixed bottom-8 right-8 z-[200] flex flex-col gap-3 pointer-events-none">
+    <div role="status" aria-live="polite" className="fixed top-24 left-4 right-4 sm:left-auto sm:right-8 z-[200] flex flex-col items-end gap-3 pointer-events-none">
       <AnimatePresence>
         {notifications.map((n) => (
           <motion.div

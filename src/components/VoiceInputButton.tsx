@@ -45,7 +45,7 @@ export const VoiceInputButton: React.FC<VoiceInputButtonProps> = ({ fieldLabel, 
     rec.onresult = (event: any) => {
       const text = event.results[0][0].transcript;
       onResult(text);
-      announce(`${fieldLabel} : ${text}`, true);
+      announce(`${fieldLabel} : ${text}`);
     };
     rec.onerror = () => finish();
     rec.onend = () => finish();
@@ -55,7 +55,7 @@ export const VoiceInputButton: React.FC<VoiceInputButtonProps> = ({ fieldLabel, 
         rec.start();
         recognitionRef.current = rec;
         setRecording(true);
-        announce(`Dictez ${fieldLabel.toLowerCase()}`, true);
+        announce(`Dictez ${fieldLabel.toLowerCase()}`);
       } catch {
         finish();
       }
