@@ -32,6 +32,16 @@ L'interface s'adapte au profil de chaque visiteur (aveugle, sourd, moteur, cogni
 - **Dictée des formulaires** : bouton 🎤 à côté du titre, du prix, de la description, des couleurs et des formes d'une œuvre.
 - **Tutoriel guidé** pour le profil Cognitif.
 
+### ✅ Règles d'accessibilité du web (WCAG)
+ArtHand a été conçu en suivant les **règles WCAG 2.1, niveau AA**, et vérifié avec l'outil d'audit **axe** sur chaque page et pour chaque profil :
+- **Lecteur d'écran** : tous les boutons et champs ont un nom lisible, la page est en français (`lang="fr"`), les notifications sont annoncées (zone `aria-live`), le panier et les favoris sont de vraies fenêtres (`role="dialog"`).
+- **Clavier** : tout se fait sans souris (Tab, Entrée, Échap pour fermer une fenêtre, flèches dans le musée), avec un contour de focus toujours visible.
+- **Contrastes** : couleurs de la marque assombries pour un contraste d'au moins 4,5:1 avec le texte ; en contraste élevé, aucun texte gris ou pâle.
+- **Mouvement** : les animations s'arrêtent pour le profil Cognitif et quand l'ordinateur demande de réduire les animations (`prefers-reduced-motion`).
+- **Cibles tactiles** d'au moins 44 × 44 px, et affichage adapté au téléphone.
+
+> Quelques petits textes décoratifs restent à améliorer. Un test avec un vrai lecteur d'écran (NVDA) est prévu.
+
 ### 🏛️ Musée virtuel
 - Salles **Peinture** et **Sculpture** à parcourir avec un avatar.
 - Fiche détaillée de chaque œuvre (couleurs, formes, artiste), zoom et ajout au panier.
